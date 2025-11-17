@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todos FE server</title>
+</head>
+<body>
+    <h1>This is a seperate Server for Front End</h1>
+    <form action ="http://localhost:3000/addTodo" method="POST">
+       <label for="">Enter the todo:</label>
+        <input type="text" name="title">
+        <br>
+        <br>
+        <label for="">Enter the user:</label>
+        <input type="text" name="user">
+        <br>
+        <br>
+        <label for="">Enter the description:</label>
+        <input type ="text" name="description">
+        <br>
+        <br>
+        <button type="submit">Add Todo</button>
+    </form>
+
+</body>
+</html>

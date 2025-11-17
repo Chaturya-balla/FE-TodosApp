@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id = "navbar">
+        <img src="https://img.icons8.com/?size=100&id=114416&format=png&color=000000" alt="">
+        <ul>
+            <li>
+                <a href="/home.html">Home</a>
+            </li>
+            <li>
+                <a href="/about.html">About us</a>
+            </li>
+            <li>
+                <a href="/contact.html">Contact us</a>
+            </li>
+            <li>
+                <a href="/dashboard.html">Dashboard</a>
+            </li>
+            <li>
+                <a href="/mytodos.html">My Todos</a>
+            </li>
+            <li>
+                <a href="/addTodoJs.html">Add Todo</a>
+            </li>
+            <li>
+                <button onclick="logout()">Logout</button>
+            </li>
+        </ul>
+    </div>
+    <ul id = "todolist">
+
+    </ul>
+    <script>
+        function logout(){
+            window.localStorage.clear();
+            window.location.href="/"
+        }
+        fetch(`http://localhost:3000/getTodosByUser/${window.localStorage.getItem("username")}`,{
+            method:"GET",
+            headers:{
+                token:window.localStorage.getItem("token")
+            }
+        })
+        .then((res) => res.json())
+        .then(data => {
+            if(data.msg === "invalid token"){
+                alert("Please login again")
+               window.location.href="/login.html"
+            }
+            data.forEach((todo) =>{
+                var nli = document.createElement("li")
+                nli.innerHTML = `<b>${todo.title}</b><p>${todo.description}</p>`
+                document.getElementById("todolist").appendChild(nli)
+            })
+        })
+    </script>
+</body>
+</html>

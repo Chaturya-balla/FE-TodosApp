@@ -1,0 +1,27 @@
+ body{
+     margin:0px;
+    }
+#navbar{
+    background-color: rgb(152, 227, 233);
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    padding:10px;
+    }
+#navbar img{
+    width:70px;
+    height:70px;
+    object-fit: contain;
+    }
+#navbar ul{
+    display:flex;
+    color:white;
+    width:500px;
+    justify-content: space-evenly; 
+    list-style: none;  
+   }
+a{
+    color:white;
+    text-decoration: none;
+    
+}

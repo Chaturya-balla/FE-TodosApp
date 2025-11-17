@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todos FE server</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div id = "navbar">
+        <img src="https://img.icons8.com/?size=100&id=114416&format=png&color=000000" alt="">
+        <ul>
+            <li>
+                <a href="/home.html">Home</a>
+            </li>
+            <li>
+                <a href="/about.html">About us</a>
+            </li>
+            <li>
+                <a href="/contact.html">Contact us</a>
+            </li>
+            <li>
+                <a href="/dashboard.html">Dashboard</a>
+            </li>
+            <li>
+                <a href="/mytodos.html">My Todos</a>
+            </li>
+            <li>
+                <a href="/addTodoJs.html">Add Todo</a>
+            </li>
+             <li>
+                <button onclick="logout()">Logout</button>
+            </li>
+        </ul>
+    </div>
+    <h1>This is a seperate Server for Front End</h1>
+    <form onsubmit = "sendTodo(event)">
+       <label for="">Enter the todo:</label>
+        <input type="text" name="title">
+        <br>
+        <br>
+        <label for="">Enter the description:</label>
+        <input type ="text" name="description">
+        <br>
+        <br>
+        <button type="submit">Add Todo</button>
+    </form>
+    <script>
+        function sendTodo(ev){
+            ev.preventDefault();
+            var fd = new FormData(ev.target)
+            var newTodo = {
+                title:"",
+                user: window.localStorage.getItem("username"),
+                description:""
+            }
+            newTodo.title = fd.get("title");
+            newTodo.description = fd.get("description");
+
+            fetch("http://localhost:3000/addTodo",{
+                method : "POST",
+                headers:{
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(newTodo)
+        }).then(function(){
+            alert("Success")
+        })
+        }
+    </script>
+
+</body>
+</html>
